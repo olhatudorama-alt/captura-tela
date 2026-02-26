@@ -1,0 +1,33 @@
+name: Compilar Capturador.exe
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependências
+        run: |
+          pip install pillow pyautogui pyinstaller
+
+      - name: Compilar .exe
+        run: |
+          pyinstaller --onefile --windowed --name "Capturador" captura.py
+
+      - name: Publicar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: Capturador-Windows
+          path: dist/Capturador.exe
